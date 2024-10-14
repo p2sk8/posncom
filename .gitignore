@@ -4,4 +4,6 @@
 !*.*
 
 .vscode
+.cph
 *.dSYM
+*.bin
