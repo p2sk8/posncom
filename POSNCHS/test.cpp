@@ -1,77 +1,59 @@
 #include <iostream>
-#include <vector>
 using namespace std;
 
-void printNums(vector<int> &nums) {
-    for (auto x : nums) cout << x << " ";
-    cout << "\n";
+int fac(int n) {
+    if (n == 0 || n == 1) return 1;
+    return n * fac(n-1);
 }
 
-void bubbleSort(vector<int>& nums) {
-    for (int i=0; i<nums.size(); i++) {
-        for (int j=0; j<nums.size()-i-1; j++) {
-            if (nums[j + 1] < nums[j])
-                swap(nums[j+1], nums[j]);
-        }
-    }
+int fib(int n) {
+    if (n <= 0) return 0;
+    else if (n == 1) return 1;
+    return fib(n - 1) + fib(n - 2);
 }
 
-void selectionSort(vector<int>& nums) {
-    for (int i=0; i<nums.size(); i++) {
-        for (int j=i; j<nums.size(); j++) {
-            if (nums[i] > nums[j])
-                swap(nums[i], nums[j]);
-        }
-    }
+void printReverse(string s, int i=0) {
+    if (i == s.size()) return;
+
+    cout << s[s.size() - i - 1];
+    printReverse(s, i + 1);
 }
 
-void insertionSort(vector<int>& nums) {
-    for (int i=1; i<nums.size(); i++) {
-        int key = nums[i];
-        int j = i - 1;
-
-        while (j >= 0 && nums[j] > key) {
-            nums[j + 1] = nums[j];
-            j--;
-        }
-
-        nums[j + 1] = key;
+string toBin(int num, string s="") {
+    if (num <= 1) {;
+        s.push_back(num + '0');
+        return s;
     }
+    s.push_back(num % 2 + '0');
+    return toBin(num /= 2, s);
 }
 
-int partition(vector<int>& nums, int start, int end) {
-    int pivot = nums[end];
-    
-    int j = start - 1;
-
-    for (int i=start; i<end; i++) {
-        if (nums[i] < pivot) {
-            swap(nums[++j], nums[i]);
-        }
-    }
-
-    swap(nums[++j], nums[end]);
-
-    return j;
+void printBin(int num) {    
+    printReverse(toBin(num));
 }
 
-void quickSort(vector<int>& nums, int start, int end) {
-    if (end > start) {
-        int pivotIdx = partition(nums, start, end);
-        quickSort(nums, start, pivotIdx - 1);
-        quickSort(nums, pivotIdx + 1, end);
-    }
+int sum(int arr[], int n, int i=0) {
+    if (i == n - 1) return arr[i];
+    return arr[i] + sum(arr, n, i + 1);
+}
+
+int sum2d(int arr[][3], int n, int i=0) {
+    if (i == n - 1) return sum(arr[i], 3);
+    return sum(arr[i], 3) + sum2d(arr, 3, i + 1);
 }
 
 int main() {
     cin.tie(0)->sync_with_stdio(0);
 
-    vector<int> nums = {12, 79, 69, 10, 5, 12};
-    printNums(nums);
-    
-    quickSort(nums, 0, nums.size() - 1);
+    int arr[3][3] = {
+        {1,2,3},
+        {4,5,6},
+        {7,8,9},
+    };
 
-    printNums(nums);
+    cout << sum2d(arr, sizeof(arr) / sizeof(arr[0]));
+
+    cout << "\n";
 
     return 0;
 }
