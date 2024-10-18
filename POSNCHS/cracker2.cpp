@@ -8,7 +8,7 @@ int main() {
     char a, b; cin >> a >> b;
 
     for (int i=0; i<s.size(); i++) {
-        if (s[i] == a || tolower(s[i]) == a) 
+        if (s[i] == a || tolower(s[i]) == a || toupper(s[i]) == a)  
             s[i] = b;
     }
 

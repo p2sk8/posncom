@@ -4,25 +4,27 @@ using namespace std;
 int main() {
     cin.tie(0)->sync_with_stdio(0);
 
-    string res, s; cin >> s;
-    int n, l=0, r=0, st=0; cin >> n;
+    string s;
+    int n, shift = 0;
+    cin >> s;
+    cin >> n;
 
     for (int i=0; i<n; i++) {
-        char dir; cin >> dir;
-        int x; cin >> x;
+        char dir;
+        int x;
+
+        cin >> dir >> x;
         x %= s.size();
-        if (dir == 'L') l = x;
-        else r = x;
+
+        if (dir == 'R') shift += x;
+        else shift -= x;
     }
 
-    if (r > l) st = s.size() - (r - l);
-    else st = l - r;
+    shift = shift % (int)s.size();
 
-    for (int i=0; i<s.size(); i++) {
-        res.push_back(s[(st + i) % s.size()]);
-    }
+    if (shift < 0) shift += s.size();
 
-    cout << res << "\n";
+    cout << s.substr(s.size() - shift) + s.substr(0, s.size() - shift) << "\n";
 
     return 0;
 }

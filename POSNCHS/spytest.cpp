@@ -25,9 +25,10 @@ int main() {
         maxScore = max(maxScore, scores[2]);
     }
 
+    cout << maxScore << "\n";
     if (scores[0] == maxScore) cout << "KOGOROSLEEP\n";
-    if (scores[1] == maxScore) cout << "TGO888\n";
     if (scores[2] == maxScore) cout << "PRINCE\n";
+    if (scores[1] == maxScore) cout << "TGO888\n";
 
     return 0;
 }

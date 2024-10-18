@@ -21,9 +21,10 @@ int main() {
         }
         if (isPrime) primes.push_back(i);
     }
+    cout << primes.back() << "\n";
 
-    if (primes.back() == n) cout << n << " is prime.\n";
-    else cout << "not prime\n";
+    // if (primes.back() == n) cout << n << " is prime.\n";
+    // else cout << "not prime\n";
 
     // int ct = 0;
     // for (int i=0; i<primes.size(); i++) {
