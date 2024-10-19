@@ -1,14 +1,27 @@
-#include <bits/stdc++.h>
-using namespace std;
+#include <iostream>
+#include <vector>
 
 int main() {
-    cin.tie(0)->sync_with_stdio(0);
+    int n = 1000;
+    std::vector<bool> isPrime(n, true); // Boolean array for numbers < 1000
+    isPrime[0] = isPrime[1] = false;    // 0 and 1 are not prime numbers
 
-    int arr[3][3] = {{1,2,3}, {4,5,6}, {7,8,9}};
-    int *p;
-    p = &arr[0][0];
+    // Sieve of Eratosthenes to mark non-prime numbers
+    for (int i = 2; i * i < n; i++) {
+        if (isPrime[i]) {
+            for (int j = i * i; j < n; j += i) {
+                isPrime[j] = false;
+            }
+        }
+    }
 
-    cout << *(p + 9) << "\n";
+    // Print the prime boolean array
+    std::cout << "bool isPrime[1000] = {";
+    for (int i = 0; i < n; i++) {
+        std::cout << (isPrime[i] ? "true" : "false");
+        if (i < n - 1) std::cout << ", ";
+    }
+    std::cout << "};" << std::endl;
 
     return 0;
 }

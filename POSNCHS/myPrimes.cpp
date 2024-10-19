@@ -3,6 +3,10 @@
 #include <vector>
 using namespace std;
 
+bool checkPrimes[1000];
+
+
+
 int main() {
     cin.tie(0)->sync_with_stdio(0);
 
@@ -25,7 +29,7 @@ int main() {
         i++;
     }
 
-    cout << primes[n - 1] << "\n";
- 
+    cout << primes[n - 1] << "\n"; 
+
     return 0;
 }
