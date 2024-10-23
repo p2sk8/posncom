@@ -11,7 +11,7 @@ int main() {
     for (int i=0; i<n; i++) {
         int x; cin >> x;
         if (x < mn) mn = x;
-        else maxProfit = x - mn;
+        else maxProfit = max(maxProfit, x - mn);
     }
 
     cout << maxProfit << "\n";
