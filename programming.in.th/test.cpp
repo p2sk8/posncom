@@ -1,25 +1,41 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+struct Item {
+    double price;
+    double weight;
+    Item(pair<double, double> x) : price(x.first), weight(x.second) {}
+};
+
+double fractionalKnapsack(double capacity, vector<Item> items) {
+    priority_queue<pair<double, int>> pq; 
+
+    for (int i=0; i<items.size(); i++) {
+        Item item = items[i];
+        pq.push({ item.price / item.weight, i });
+    }
+
+    double remaining = capacity;
+    double res = 0;
+
+    while (pq.size() && remaining > 0) {
+        Item item = items[pq.top().second]; pq.pop();
+        double pickWeight = min(remaining, item.weight);
+        remaining -= pickWeight;
+        res += item.price * (pickWeight / item.weight);
+    }
+    
+    return res;
+}
+
 int main() {
     cin.tie(0)->sync_with_stdio(0);
 
-    int count = 0;
-    for (int i=1; i<=6; i++) {
-        for (int j=1; j<=6; j++) {
-            for (int k=1; k<=6; k++) {
-                for (int l=1; l<=6; l++) {
-                    cout << i << " " << j << " " << k << " " << l << "\n";
+    int capacity = 50;    
+    vector<Item> items = {Item({60, 10}), Item({120, 30}), Item({100, 20})}; // { price, weight }
 
-                    if (i == 6 || j == 6 || k == 6 || l == 6) {
-                        count++;
-                    }
-                }
-            }
-        }
-    }
-
-    cout << count << "\n";
+    double maxVal = fractionalKnapsack(capacity, items);
+    cout << "Maximum value in the knapsack: " << maxVal << "\n";
 
     return 0;
 }
