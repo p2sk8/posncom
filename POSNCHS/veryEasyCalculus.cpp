@@ -1,4 +1,5 @@
-#include <bits/stdc++.h>
+// #include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
 struct mono {
@@ -7,12 +8,12 @@ struct mono {
 };
 
 mono getMono(string s) {
-    mono x;    
-    
+    mono x;
+
     int xpos = s.find('x');
     if (xpos != string::npos) {
         string co = s.substr(0, xpos);
-        
+
         // case -x
         if (s.size() == 2 && s[0] == '-') x.co = -1;
         else x.co = (co.size() > 1) ? stoi(co) : 1;
@@ -73,12 +74,12 @@ int main() {
         if (c == ' ') continue;
         s += c;
     }
-    
+
     if (s[0] != '-') s = "+" + s;
     s += "+";
 
-    vector<mono> exps; 
-    
+    vector<mono> exps;
+
     int start = 0;
     for (int end=1; end<s.size(); end++) {
         if (s[end] == '+' || (s[end] == '-' && s[end-1] != '^')) {
@@ -89,9 +90,9 @@ int main() {
             x.power++;
             x.co /= x.power;
             exps.push_back(x);
-            start = end;            
+            start = end;
         }
-    } 
+    }
 
     sort(exps.begin(), exps.end(), [](mono a, mono b){
         return a.power > b.power;
@@ -122,7 +123,7 @@ int main() {
 //         cout << 0 << "\n";
 //         return 0;
 //     }
-    
+
 //     int start = 0;
 //     for (int end=1; end<s.size(); end++) {
 //         if (s[end] == '+' || (s[end] == '-' && s[end-1] != '^')) {
@@ -133,7 +134,7 @@ int main() {
 //             exps.push_back(x);
 //             start = end;
 //         }
-//     } 
+//     }
 
 //     sort(exps.begin(), exps.end(), [](mono a, mono b){
 //         return a.power > b.power;
